@@ -2,6 +2,21 @@
 
 <a name="the-masquerade-string-suspicious-looking-is-not-the-same-as-explained"></a>
 
+## Contents
+
+- [Shared-keychain masquerade was stored as text](#shared-keychain-masquerade-was-stored-as-text)
+- [Two unusual entries in the local cache](#two-unusual-entries-in-the-local-cache)
+- [Did someone with developer privileges change this system?](#did-someone-with-developer-privileges-change-this-system)
+- [The findings that deserve attention](#the-findings-that-deserve-attention)
+- [What was actually measured](#what-was-actually-measured)
+- [Encryption-related options: names, paths, and limits](#encryption-related-options-names-paths-and-limits)
+- [The Buddy-access test](#the-buddy-access-test)
+- [Errors, status, and cache history](#errors-status-and-cache-history)
+- [What appeared even on a fresh signed-out system](#what-appeared-even-on-a-fresh-signed-out-system)
+- [Configuration is not a packet capture](#configuration-is-not-a-packet-capture)
+- [Explore the evidence](#explore-the-evidence)
+- [What is public—and what is not](#what-is-publicand-what-is-not)
+
 ## Shared-keychain `masquerade` was stored as text
 
 On November 13, 18, and 19, 2026, the ordinary `com.apple.securityd` identity and its shared-keychain variant had **19 identical entitlement values** in the local CloudKit cache on one Mac (macOS 27.2, build `26B123`). The shared-keychain variant had **one extra key**, `com.apple.private.cloudkit.masquerade`, with the JSON string `"true"`. In every snapshot, this was the only app identity row that stored this key as text. Every other row containing the key stored the Boolean `true`. [S1, S11, S26]
